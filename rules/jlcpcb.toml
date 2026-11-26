@@ -1,0 +1,35 @@
+# 嘉立创 (JLCPCB) 工艺规则
+# https://jlcpcb.com/capabilities/pcb-capabilities
+
+[info]
+name = "嘉立创工艺规则"
+description = "JLCPCB 标准工艺能力参数"
+
+[trace]
+min_width_mm = 0.09          # 3.5mil (经济板 5mil)
+min_width_inner_mm = 0.09
+
+[clearance]
+min_copper_mm = 0.09         # 3.5mil
+min_copper_edge_mm = 0.2     # 板边铣削精度
+min_silk_pad_mm = 0.05
+
+[drill]
+min_hole_mm = 0.15           # 最小机械钻孔
+min_annular_ring_mm = 0.13   # 5mil
+min_hole_to_hole_mm = 0.25
+min_hole_to_trace_mm = 0.2
+
+[solder_mask]
+min_bridge_mm = 0.075        # 3mil
+min_opening_mm = 0.05
+
+[paste]
+min_stencil_bridge_mm = 0.1
+area_ratio_min = 0.5
+area_ratio_max = 1.1
+max_offset_mm = 0.05
+
+[open_short]
+erosion_radius_mm = 0.045
+min_neck_ratio = 0.5

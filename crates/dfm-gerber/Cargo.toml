@@ -1,0 +1,17 @@
+[package]
+name = "dfm-gerber"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Gerber RS-274X / Excellon parser and polygonizer for PCB DFM analysis"
+
+[dependencies]
+lib_gerber_edit.workspace = true
+gerber-types.workspace = true
+geo.workspace = true
+geo-types.workspace = true
+rstar.workspace = true
+rayon.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+serde.workspace = true

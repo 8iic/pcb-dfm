@@ -1,0 +1,17 @@
+[package]
+name = "dfm-geometry"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Computational geometry engine: boolean ops, offset, distance, spatial index"
+
+[dependencies]
+i_overlay.workspace = true
+clipper2-rust.workspace = true
+geo.workspace = true
+geo-types.workspace = true
+rstar.workspace = true
+geo-straight-skeleton.workspace = true
+rayon.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
