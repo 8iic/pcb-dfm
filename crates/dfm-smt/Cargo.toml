@@ -8,6 +8,7 @@ description = "SMT analysis: paste-pad matching, area ratio, component clusterin
 [dependencies]
 dfm-gerber.workspace = true
 dfm-geometry.workspace = true
+dfm-rules.workspace = true
 geo.workspace = true
 geo-types.workspace = true
 rayon.workspace = true

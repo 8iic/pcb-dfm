@@ -1,10 +1,9 @@
 use clap::{Parser, Subcommand};
-use std::path::PathBuf;
+use dfm_rules::config::DfmConfig;
+use std::{path::PathBuf, process::ExitCode};
 
 #[derive(Parser)]
-#[command(name = "pcb-dfm")]
-#[command(about = "PCB DFM/SMT Analysis Engine")]
-#[command(version)]
+#[command(name = "pcb-dfm", version, about = "PCB DFM/SMT analysis scaffold")]
 struct Cli {
     #[command(subcommand)]
     command: Commands,
@@ -12,56 +11,42 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
-    /// Run full DFM analysis on Gerber files
+    /// Validate the input directory and draft rule profile; analysis is not implemented.
     Check {
-        /// Directory containing Gerber/Excellon files
         input: PathBuf,
-        /// Rules configuration file (TOML)
         #[arg(short, long, default_value = "rules/default.toml")]
         rules: PathBuf,
-        /// Output report file (JSON or SVG)
+        /// Reserved for future validated reports; no report is written yet.
         #[arg(short, long)]
         output: Option<PathBuf>,
     },
-    /// Run SMT-specific analysis
+    /// SMT analysis is not implemented.
     Smt {
-        /// Directory containing Gerber/Excellon files
         input: PathBuf,
-        /// Output report file
         #[arg(short, long)]
         output: Option<PathBuf>,
     },
-    /// Show board information (layers, size, drill summary)
-    Info {
-        /// Directory containing Gerber/Excellon files
-        input: PathBuf,
-    },
+    /// Board information extraction is not implemented.
+    Info { input: PathBuf },
 }
 
-fn main() {
-    tracing_subscriber::fmt::init();
+fn main() -> ExitCode {
     let cli = Cli::parse();
-
-    match cli.command {
-        Commands::Check { input, rules, output } => {
-            println!("DFM check: {} with rules {}", input.display(), rules.display());
-            if let Some(out) = output {
-                println!("Output: {}", out.display());
-            }
-            // TODO: Wire up the full pipeline
-            // 1. dfm_gerber::parser::load_from_directory(&input)
-            // 2. dfm_rules::config::DfmConfig::from_file(&rules)
-            // 3. dfm_rules::engine::run_all_checks(&pcb, &config)
-            // 4. dfm_report::json::DfmReport { ... }
-        }
-        Commands::Smt { input, output } => {
-            println!("SMT analysis: {}", input.display());
-            if let Some(out) = output {
-                println!("Output: {}", out.display());
-            }
-        }
-        Commands::Info { input } => {
-            println!("Board info: {}", input.display());
+    let input = match &cli.command {
+        Commands::Check { input, .. } | Commands::Smt { input, .. } | Commands::Info { input } => input,
+    };
+    if !input.is_dir() {
+        eprintln!("INPUT_ERROR: input must be an existing directory");
+        return ExitCode::from(3);
+    }
+    if let Commands::Check { rules, .. } = &cli.command {
+        if let Err(error) = DfmConfig::from_file(rules) {
+            eprintln!("PROFILE_ERROR: {error}");
+            return ExitCode::from(3);
         }
     }
+    // Do not call unfinished parsers or checks. Never emit a success or empty pass report.
+    // Never create or overwrite the output path at this stage.
+    eprintln!("NOT_IMPLEMENTED: no analysis was executed; no report was written");
+    ExitCode::from(4)
 }

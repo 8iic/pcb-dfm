@@ -14,7 +14,11 @@ PCB DFM (Design for Manufacturability) / SMT (Surface Mount Technology) 分析�
 
 详见 [docs/technical-spec.md](docs/technical-spec.md)
 
-## 快速开始
+## 当前实现状态
+
+**尚未完成 DFM/SMT 分析，禁止用于生产放行。** CLI 只验证基本输入和配置，未实现返回非零退出码，不生成检查报告。详见 [实现状态与测试](docs/implementation-status.md)。以下命令是预期接口示例，不代表已可执行完整分析。
+
+## 快速开始（目标接口）
 
 ```bash
 cargo build --release

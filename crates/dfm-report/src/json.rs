@@ -1,5 +1,4 @@
-//! JSON structured report output.
-
+//! JSON report scaffold; not a complete coverage or release report.
 use dfm_rules::violation::Violation;
 use serde::Serialize;
 
@@ -15,7 +14,7 @@ pub struct DfmReport {
 }
 
 impl DfmReport {
-    pub fn to_json(&self) -> String {
-        serde_json::to_string_pretty(self).unwrap_or_default()
+    pub fn to_json(&self) -> Result<String, serde_json::Error> {
+        serde_json::to_string_pretty(self)
     }
 }
