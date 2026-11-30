@@ -10,12 +10,12 @@ repository = "https://github.com/8iic/pcb-dfm"
 
 [workspace.dependencies]
 # -- Gerber 解析 --
-lib_gerber_edit = { version = "0.7", features = ["parallel"] }
+lib_gerber_edit = { version = "=0.7.1", features = ["parallel"] }
 gerber-types = "0.7"
 
 # -- 几何引擎 --
 i_overlay = { version = "9", features = ["allow_multithreading"] }
-clipper2-rust = { version = "1.3", features = ["geo"] }
+clipper2-rust = "=1.2.0"
 geo = "0.33"
 geo-types = "0.7"
 rstar = "0.14"

@@ -50,3 +50,7 @@ pcb-dfm/
 ## License
 
 MIT OR Apache-2.0
+
+## CAM 诊断 POC
+
+`pcb-dfm probe ./fixtures/minimal-cam` 仅执行受限的上游解析诊断，成功时 analysis_status 仍为 not_run。详见 [CAM probe](docs/cam-probe.md)。尚未编译验收，不能作为制造检查。

@@ -1,0 +1,8 @@
+G04 synthetic rectangular flash, diagnostic fixture only*
+%FSLAX36Y36*%
+%MOMM*%
+%LPD*%
+%ADD10R,1.000X0.600*%
+D10*
+X001000000Y001000000D03*
+M02*

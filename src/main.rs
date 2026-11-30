@@ -11,6 +11,8 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
+    /// Diagnostic CAM parsing only; no DFM/SMT analysis is run.
+    Probe { input: PathBuf },
     /// Validate the input directory and draft rule profile; analysis is not implemented.
     Check {
         input: PathBuf,
@@ -32,8 +34,17 @@ enum Commands {
 
 fn main() -> ExitCode {
     let cli = Cli::parse();
+    if let Commands::Probe { input } = &cli.command {
+        return match dfm_gerber::parser::probe_directory(input) {
+            Ok(probe) => match serde_json::to_string_pretty(&probe) {
+                Ok(json) => { println!("{json}"); ExitCode::SUCCESS }
+                Err(error) => { eprintln!("SERIALIZATION_ERROR: {error}"); ExitCode::from(3) }
+            },
+            Err(error) => { eprintln!("PROBE_ERROR: {error}"); ExitCode::from(3) }
+        };
+    }
     let input = match &cli.command {
-        Commands::Check { input, .. } | Commands::Smt { input, .. } | Commands::Info { input } => input,
+        Commands::Check { input, .. } | Commands::Smt { input, .. } | Commands::Info { input } | Commands::Probe { input } => input,
     };
     if !input.is_dir() {
         eprintln!("INPUT_ERROR: input must be an existing directory");
