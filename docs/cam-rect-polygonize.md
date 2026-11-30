@@ -1,0 +1,2 @@
+# 真实 Gerber 矩形铜曝光转轮廓 POC
+复用 lib_gerber_edit 0.7.1 FlatLayer/iter_expanded 有序展开、aperture.shapes 与最终 transform，拒绝负片、issues、非明确铜层扩展名、非Flash、孔洞/多轮廓及非矩形。四角转换 nm 后检查边及点，复用 Clipper 有序极性合成，输出轮廓和两倍面积十进制字符串；非生产报告，analysis_status=not_run。只支持平坦隔离目录内明确铜层（不接受完整CAM包的其他层），不猜测unsupported对象；上游几何及nm舍入仍需完整精度评估。新增 0.6mm²矩形和13mm²暗清暗合成正例、stroke负例。此提交待CI核验。锁文件取自已通过的 CI 46379048009，并仅增本地dfm-gerber->dfm-geometry依赖项，锁定Rust 1.100.1，后续 --locked 检查。完整圆弧、走线、复杂光圈、层跨度、规则和G5仍未实现。

@@ -13,6 +13,8 @@ struct Cli {
 enum Commands {
     /// Diagnostic CAM parsing only; no DFM/SMT analysis is run.
     Probe { input: PathBuf },
+    /// Polygonize supported rectangular copper flashes only; never a DFM check.
+    Polygonize { input: PathBuf },
     /// Validate the input directory and draft rule profile; analysis is not implemented.
     Check {
         input: PathBuf,
@@ -34,6 +36,15 @@ enum Commands {
 
 fn main() -> ExitCode {
     let cli = Cli::parse();
+    if let Commands::Polygonize { input } = &cli.command {
+        return match dfm_gerber::copper_rect::polygonize_rect_copper(input) {
+            Ok(report) => match serde_json::to_string_pretty(&report) {
+                Ok(json) => { println!("{json}"); ExitCode::SUCCESS }
+                Err(e) => { eprintln!("SERIALIZATION_ERROR: {e}"); ExitCode::from(3) }
+            },
+            Err(e) => { eprintln!("POLYGONIZE_ERROR: {e}"); ExitCode::from(3) }
+        };
+    }
     if let Commands::Probe { input } = &cli.command {
         return match dfm_gerber::parser::probe_directory(input) {
             Ok(probe) => match serde_json::to_string_pretty(&probe) {
@@ -44,7 +55,7 @@ fn main() -> ExitCode {
         };
     }
     let input = match &cli.command {
-        Commands::Check { input, .. } | Commands::Smt { input, .. } | Commands::Info { input } | Commands::Probe { input } => input,
+        Commands::Check { input, .. } | Commands::Smt { input, .. } | Commands::Info { input } | Commands::Probe { input } | Commands::Polygonize { input } => input,
     };
     if !input.is_dir() {
         eprintln!("INPUT_ERROR: input must be an existing directory");

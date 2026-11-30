@@ -7,3 +7,5 @@ pub mod parser;
 pub mod flatten;
 pub mod drill;
 pub mod stackup;
+
+pub mod copper_rect;

@@ -41,7 +41,7 @@ pub struct ParseProbe {
     pub layer_names: Vec<String>,
 }
 
-pub fn probe_directory(dir: &Path) -> Result<ParseProbe, ParseError> {
+pub(crate) fn load_verified_board(dir: &Path) -> Result<(lib_gerber_edit::board::Board, usize), ParseError> {
     use lib_gerber_edit::board::Board;
     let fail = |message: &str| ParseError::GerberError {
         file: dir.display().to_string(), message: message.into()
@@ -78,7 +78,12 @@ pub fn probe_directory(dir: &Path) -> Result<ParseProbe, ParseError> {
     if diagnostics.iter().any(|(_, d)| !d.is_complete()) {
         return Err(fail("upstream interpretation incomplete"));
     }
-    let mut layer_names: Vec<String> = diagnostics.into_iter().map(|(name, _)| name).collect();
+    Ok((board, count))
+}
+
+pub fn probe_directory(dir: &Path) -> Result<ParseProbe, ParseError> {
+    let (board, count) = load_verified_board(dir)?;
+    let mut layer_names: Vec<String> = board.diagnostics().into_iter().map(|(name, _)| name).collect();
     layer_names.sort();
     Ok(ParseProbe { analysis_status: "not_run", input_files: count, parsed_layers: board.layers().len(), layer_names })
 }

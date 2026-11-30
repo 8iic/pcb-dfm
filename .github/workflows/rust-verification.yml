@@ -16,17 +16,8 @@ jobs:
           persist-credentials: false
       - name: Toolchain
         run: rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1 && rustc -Vv && cargo -V
-      - name: Resolve dependencies and inspect flatten API
-        run: |
-          cargo fetch
-          SRC="$(find "${CARGO_HOME:-$HOME/.cargo}/registry/src" -type d -name lib_gerber_edit-0.7.1 -print -quit)"
-          test -n "$SRC"
-          find "$SRC/src" -path '*flatten*' -type f -print
-          grep -R -A 25 -E '^pub (struct (FlatLayer|ExpandedObject|GraphicsObject|ApertureImage|Affine2)|enum (Shape|Polarity)|type (Point|Shapes|Contour))\b' "$SRC/src" | head -240
-          grep -R -A 8 -E 'pub fn (apply|transform_point|iter_expanded)\(' "$SRC/src/flatten"* | head -100 || true
-          echo LOCKFILE_BEGIN
-          cat Cargo.lock
-          echo LOCKFILE_END
+      - name: Fetch locked dependencies
+        run: cargo fetch --locked
       - name: Resolve and check
         run: cargo check --workspace --locked
       - name: Test
