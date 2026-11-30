@@ -48,7 +48,25 @@ pub fn query_nearby(
         [x + radius, y + radius],
     );
     index
-        .locate_in_envelope_intersecting(&query_rect)
+        .locate_in_envelope_intersecting(query_rect)
         .map(|item| item.id)
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use geo::{Coord, LineString};
+    fn rectangle(x: f64, y: f64) -> Polygon<f64> {
+        Polygon::new(LineString::new(vec![
+            Coord {x,y}, Coord {x:x+1.0,y}, Coord {x:x+1.0,y:y+1.0},
+            Coord {x,y:y+1.0}, Coord {x,y},
+        ]), vec![])
+    }
+    #[test]
+    fn queries_nearby_envelopes() {
+        let index = build_index(&[rectangle(0.0,0.0),rectangle(10.0,10.0)]);
+        assert_eq!(query_nearby(&index,0.5,0.5,0.1),vec![0]);
+        assert!(query_nearby(&index,5.0,5.0,0.1).is_empty());
+    }
 }
