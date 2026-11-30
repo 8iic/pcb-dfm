@@ -13,3 +13,5 @@ pub mod spatial;
 pub mod skeleton;
 pub mod connected;
 pub mod convert;
+
+pub mod cam_rect;
